@@ -31,15 +31,35 @@
     guida.setAttribute("id", "arcoGuida");
     guida.setAttribute("fill", "none");
     guida.setAttribute("d", "M" + (-W * .15) + " " + (H * .02) + " Q" + (W / 2) + " " + (H * 1.02) + " " + (W * 1.15) + " " + (H * .02));
+    // [v2] Bordi sfumati: la scritta entra e esce dissolvendosi, invece di essere tagliata di netto
+    var defs = document.createElementNS(NS, "defs");
+    var grad = document.createElementNS(NS, "linearGradient");
+    grad.setAttribute("id", "arcoSfumaG");
+    [["0", "#000"], [W < 700 ? ".3" : ".12", "#fff"], [W < 700 ? ".7" : ".88", "#fff"], ["1", "#000"]].forEach(function (st) {
+      var s = document.createElementNS(NS, "stop");
+      s.setAttribute("offset", st[0]); s.setAttribute("stop-color", st[1]);
+      grad.appendChild(s);
+    });
+    var maschera = document.createElementNS(NS, "mask");
+    maschera.setAttribute("id", "arcoSfuma");
+    maschera.setAttribute("maskUnits", "userSpaceOnUse");
+    maschera.setAttribute("x", "0"); maschera.setAttribute("y", "0");
+    maschera.setAttribute("width", String(W)); maschera.setAttribute("height", String(H));
+    var rett = document.createElementNS(NS, "rect");
+    rett.setAttribute("width", String(W)); rett.setAttribute("height", String(H));
+    rett.setAttribute("fill", "url(#arcoSfumaG)");
+    maschera.appendChild(rett);
+    defs.appendChild(grad); defs.appendChild(maschera);
     var testo = document.createElementNS(NS, "text");
     testo.setAttribute("class", "arcoTesto");
+    testo.setAttribute("mask", "url(#arcoSfuma)");
     testo.setAttribute("font-size", String(Math.max(11, Math.min(H * .15, 20))));
     tp = document.createElementNS(NS, "textPath");
     tp.setAttribute("href", "#arcoGuida");
     var ripeti = 8;
     tp.textContent = new Array(ripeti + 1).join(TESTO);
     testo.appendChild(tp);
-    svg.appendChild(fondo); svg.appendChild(guida); svg.appendChild(testo);
+    svg.appendChild(defs); svg.appendChild(fondo); svg.appendChild(guida); svg.appendChild(testo);
     band.innerHTML = "";
     band.appendChild(svg);
     band.classList.add("arcoPronto");
