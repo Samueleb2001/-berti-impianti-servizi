@@ -64,12 +64,21 @@
     band.appendChild(svg);
     band.classList.add("arcoPronto");
     try { unita = testo.getComputedTextLength() / ripeti; } catch (e) { unita = 0; }
-    muoviArco();
+    arcoCur = null; arcoUltimo = "";
+    muoviArco(1);
   }
-  function muoviArco() {
-    if (!tp || !unita || ridotto) return;
-    var off = -((window.scrollY * .45) % unita) - unita;
-    tp.setAttribute("startOffset", off.toFixed(1));
+  // [v4] Movimento morbido: la scritta "insegue" lo scroll con un leggero ritardo, cosi' scorre fluida
+  var arcoCur = null, arcoUltimo = "";
+  function muoviArco(f) {
+    if (!tp || !unita || ridotto) return false;
+    var r = band.getBoundingClientRect();
+    if (r.bottom < -50 || r.top > innerHeight + 50) return false;   // fuori schermo: non lavora
+    var t = window.scrollY * .45;
+    if (arcoCur === null) arcoCur = t;
+    arcoCur += (t - arcoCur) * f;
+    var off = (-(arcoCur % unita) - unita).toFixed(1);
+    if (off !== arcoUltimo) { tp.setAttribute("startOffset", off); arcoUltimo = off; }
+    return Math.abs(t - arcoCur) > .3;
   }
 
   /* ---------------- 2) ICONE SERVIZI ---------------- */
@@ -107,24 +116,42 @@
     });
   }
   // Mentre scorri: le icone visibili si inclinano un po' (piu' sono lontane dal centro, piu' si inclinano)
-  function inclina() {
-    var vh = window.innerHeight || 1;
+  function inclina(f) {
+    if (f === undefined) f = 1;
+    var vh = window.innerHeight || 1, ancora = false;
     visibili.forEach(function (c) {
       if (c.dataset.fxMouse) return;
       var img = c.querySelector(".icon img"); if (!img) return;
       var r = c.getBoundingClientRect();
       var k = ((r.top + r.height / 2) - vh / 2) / vh;   // -0.5 .. 0.5
-      img.style.setProperty("--fxX", (k * -22).toFixed(1) + "deg");
-      img.style.setProperty("--fxY", (k * 10).toFixed(1) + "deg");
+      var tx = k * -22, ty = k * 10;
+      var cx = c._fxX === undefined ? tx : c._fxX, cy = c._fxY === undefined ? ty : c._fxY;
+      cx += (tx - cx) * f; cy += (ty - cy) * f;
+      c._fxX = cx; c._fxY = cy;
+      img.style.setProperty("--fxX", cx.toFixed(2) + "deg");
+      img.style.setProperty("--fxY", cy.toFixed(2) + "deg");
+      if (Math.abs(tx - cx) > .05 || Math.abs(ty - cy) > .05) ancora = true;
     });
+    return ancora;
   }
 
   /* ---------------- avvio ---------------- */
   var inAttesa = false;
+  // Un solo ciclo di animazione: gira a ogni fotogramma dello schermo (60 o 120 Hz, lo decide il telefono)
+  // solo finche' qualcosa si sta ancora muovendo, poi si ferma da solo.
+  var prima = 0;
+  function fotogramma(ora) {
+    var dt = prima ? Math.min(ora - prima, 64) : 16.7;
+    prima = ora;
+    var f = 1 - Math.pow(1 - .16, dt / 16.7);   // stessa morbidezza a 60 e a 120 Hz
+    var a = muoviArco(f), b = inclina(f);
+    if (a || b) requestAnimationFrame(fotogramma);
+    else { inAttesa = false; prima = 0; }
+  }
   function alScroll() {
     if (inAttesa) return;
     inAttesa = true;
-    requestAnimationFrame(function () { inAttesa = false; muoviArco(); inclina(); });
+    requestAnimationFrame(fotogramma);
   }
   function avvia() {
     try { disegnaArco(); } catch (e) {}
