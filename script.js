@@ -2158,7 +2158,7 @@ function tuttiILavori_(){
   Object.entries(lavori||{}).forEach(([categoria,lista])=>{
     if(!Array.isArray(lista))return;
     lista.forEach(lavoro=>{
-      if(lavoro && lavoro.prima && lavoro.dopo){
+      if(lavoro && lavoro.dopo){   // [v14.27] anche i lavori con sola foto "dopo"
         elenco.push({...lavoro,categoria});
       }
     });
