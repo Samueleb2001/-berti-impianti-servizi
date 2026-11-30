@@ -51,3 +51,6 @@
 @media (prefers-reduced-motion: reduce){
   .fxIcone .card .icon,.fxIcone .card .icon img{animation:none!important;filter:none!important;transform:none!important}
 }
+
+/* [v3] Il bollino "Foto lavori" resta sempre sopra l'icona animata */
+.card .cardPhotos{z-index:3}
