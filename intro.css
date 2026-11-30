@@ -1,0 +1,25 @@
+/* Stile dell'intro "fulmine" (intro.js). Serve solo all'animazione di apertura. */
+#bIntro{position:fixed;inset:0;z-index:2147483000;background:#0b0b0a;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .45s ease}
+#bIntro.via{opacity:0;pointer-events:none}
+#bIntro .bLuce{position:absolute;inset:-20%;background:radial-gradient(closest-side at 50% 50%,rgba(255,190,11,.22),transparent 70%);opacity:0;transition:opacity 1s}
+#bIntro.acceso .bLuce{opacity:1}
+#bIntro .bLogo{position:relative;width:min(560px,84vw)}
+#bIntro .bLogo img{display:block;width:100%;height:auto}
+#bIntro .bSpento{filter:grayscale(1) brightness(.18)}
+#bIntro .bColore{position:absolute;inset:0;clip-path:inset(0 100% 0 0)}
+#bIntro.colpito .bColore{clip-path:inset(0 68% 0 0)}
+#bIntro.acceso .bColore{clip-path:inset(0 0 0 0);transition:clip-path .6s cubic-bezier(.7,0,.2,1) .1s}
+#bIntro .bAlone{position:absolute;left:-6%;top:-25%;width:44%;height:150%;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(255,190,11,.55),rgba(255,190,11,0));opacity:0;transform:scale(.6)}
+#bIntro.colpito .bAlone{opacity:1;transform:scale(1.15);transition:opacity .15s,transform .3s}
+#bIntro.acceso .bAlone{opacity:.35;transform:scale(1);transition:opacity 1s .2s,transform 1s}
+#bIntro .bScossa{animation:bScossa .28s linear 1}
+@keyframes bScossa{0%,100%{transform:none}
+20%{transform:translate(-4px,2px)}
+40%{transform:translate(3px,-2px)}
+60%{transform:translate(-2px,1px)}
+80%{transform:translate(1px,0)}
+}
+#bIntro svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#bIntro svg path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#bIntro .bLampo{position:absolute;inset:0;background:#fffbe8;opacity:0;pointer-events:none}
+#bIntro .bSalta{position:absolute;right:max(16px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));color:#8a877c;font:14px/1 system-ui,-apple-system,sans-serif;padding:8px;background:none;border:0;cursor:pointer}
