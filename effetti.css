@@ -1,0 +1,53 @@
+/* =====================================================================
+   EFFETTI HOME (effetti.js) - BERTI | Impianti & Servizi
+   1) Fascia ad arco con scritta che scorre (tra contatti rapidi e servizi)
+   2) Icone dei servizi che si "accendono" quando entrano nello schermo
+   ===================================================================== */
+
+/* ---- 1) Fascia ad arco: altezza riservata subito, cosi' la pagina non salta ---- */
+.arcoBand{
+  display:block;
+  height:clamp(84px,14vw,150px);
+  background:#fff;
+  overflow:hidden;
+  pointer-events:none;
+  position:relative
+}
+/* Senza JavaScript: semplice fascia scura che continua il blocco sopra */
+.arcoBand:not(.arcoPronto){background:linear-gradient(#0b1118 0 40%,#fff 40% 100%)}
+.arcoBand svg{display:block;width:100%;height:100%}
+.arcoBand .arcoFondo{fill:#0b1118}
+.arcoBand .arcoTesto{fill:#f5b900;font-family:Arial,Helvetica,sans-serif;font-weight:900;letter-spacing:.12em}
+.arcoBand .arcoTesto .arcoPunto{fill:#ffffff}
+
+/* ---- 2) Icone servizi ---- */
+.fxIcone .card .icon img{
+  transform:perspective(320px) rotateX(var(--fxX,0deg)) rotateY(var(--fxY,0deg)) scale(1.05);
+  filter:grayscale(.75) brightness(.45);
+  transition:filter .6s ease
+}
+.fxIcone .card.fxAcceso .icon{animation:fxAlone 1s ease-out 1,fxGalleggia 4.5s ease-in-out 1s infinite}
+.fxIcone .card.fxAcceso .icon img{filter:none;animation:fxAccendi .9s steps(1,end) 1}
+@keyframes fxAccendi{
+  0%{filter:grayscale(.75) brightness(.45)}
+  12%{filter:brightness(1.35)}
+  22%{filter:grayscale(.6) brightness(.55)}
+  34%{filter:brightness(1.25)}
+  46%{filter:brightness(.8)}
+  58%,100%{filter:none}
+}
+@keyframes fxAlone{
+  0%{box-shadow:0 0 0 2px #f5b900,0 8px 18px rgba(16,23,34,.22)}
+  35%{box-shadow:0 0 0 3px #ffc400,0 0 0 12px rgba(255,196,0,.30),0 0 34px 8px rgba(255,196,0,.55)}
+  100%{box-shadow:0 0 0 2px #f5b900,0 8px 18px rgba(16,23,34,.22)}
+}
+@keyframes fxGalleggia{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-5px)}
+}
+.fxIcone .card.fxAcceso:hover .icon,
+.fxIcone .card.fxAcceso.active .icon{animation:none}
+
+@media (prefers-reduced-motion: reduce){
+  .fxIcone .card .icon,.fxIcone .card .icon img{animation:none!important;filter:none!important;transform:none!important}
+}
