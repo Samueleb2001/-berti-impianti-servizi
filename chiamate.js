@@ -128,7 +128,7 @@
   function messaggioChiuso(){
     const s=stato();
     if(s.tipo==="tariffa"){
-      return "Fuori orario. Chiamate: "+TESTO+". Puoi scriverci su WhatsApp o compilare il preventivo: ti ricontattiamo "+prossima()+".";
+      return "Fuori orario: per un'urgenza puoi chiamare lo stesso, prima della chiamata ti mostriamo la tariffa. Altrimenti scrivici su WhatsApp o compila il preventivo: ti ricontattiamo "+prossima()+".";
     }
     const a=assenzaIl(adesso().ymd);
     const inizio=a?"Chiamate sospese fino al "+dataTesto(a.al)+".":"Chiamate non disponibili in questo momento.";
