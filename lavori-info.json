@@ -27,6 +27,11 @@
     "titolo": "Installazione porta scorrevole in vetro",
     "luogo": "Castel San Pietro Terme (BO)",
     "descrizione": "Rimozione della porta esistente, ripristino e finitura della parete e installazione di una nuova porta scorrevole in vetro con binario esterno."
-}
-  
+},
+
+  "installazione-lampade-appartamento-massa-lombarda": {
+    "titolo": "Installazione lampade in appartamento",
+    "luogo": "Massa Lombarda (RA)",
+    "descrizione": "Montaggio e collegamento di tre nuove lampade sui punti luce esistenti: sospensione lineare a sfere in cucina, applique a parete in sala e plafoniera con vetri in camera da letto."
+  }
 }

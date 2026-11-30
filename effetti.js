@@ -63,7 +63,7 @@
     band.classList.add("arcoPronto");
     fermaFrasi();
     if (W < 700) {
-      // [v5] Telefono: una frase alla volta, intera e centrata sull'arco, che cambia ogni ~3 secondi
+      // [v5] Telefono: una frase alla volta, intera e centrata sull'arco, che cambia ogni ~2 secondi
       modoFrasi = true; unita = 0;
       testo.setAttribute("text-anchor", "middle");
       tp.setAttribute("startOffset", "50%");
@@ -97,10 +97,10 @@
       } catch (e) {}
     };
     if (!sfuma || ridotto || !testoArco.animate) { metti(); return; }
-    var a = testoArco.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: "forwards" });
+    var a = testoArco.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: "forwards" });
     a.onfinish = function () {
       metti();
-      testoArco.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, fill: "forwards" });
+      testoArco.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, fill: "forwards" });
     };
   }
   function avviaFrasi() {
@@ -110,7 +110,7 @@
     }
     timerFrasi = setInterval(function () {
       if (arcoVisibile && !document.hidden) mostraFrase(iFrase + 1, true);
-    }, 3000);
+    }, 1800);
   }
   function fermaFrasi() { if (timerFrasi) { clearInterval(timerFrasi); timerFrasi = null; } }
   // [v4] Movimento morbido: la scritta "insegue" lo scroll con un leggero ritardo, cosi' scorre fluida

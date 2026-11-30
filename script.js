@@ -730,8 +730,13 @@ function creaLavoroPortfolio_(lavoro,index){
   const article=document.createElement("article");
   article.className="portfolioWork";
 
-  article.innerHTML=`
-    <div class="beforeAfter" style="--pos:50%">
+  // [v14.26] Lavoro con una sola foto (senza "prima"): foto singola, niente confronto prima/dopo
+  const soloFoto=!lavoro.prima;
+  const media=soloFoto
+    ? `<div class="portfolioSingle">
+        <img class="afterImage" src="${escapeHtml_(lavoro.dopo)}" alt="${escapeHtml_(lavoro.titolo)}" loading="lazy">
+      </div>`
+    : `    <div class="beforeAfter" style="--pos:50%">
 
       <img
         class="beforeImage"
@@ -754,7 +759,10 @@ function creaLavoroPortfolio_(lavoro,index){
         ↔
       </div>
 
-    </div>
+    </div>`;
+
+  article.innerHTML=`
+    ${media}
 
     <div class="portfolioWorkInfo">
 
