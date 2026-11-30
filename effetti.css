@@ -24,8 +24,10 @@
 .fxIcone .card .icon img{
   transform:perspective(320px) rotateX(var(--fxX,0deg)) rotateY(var(--fxY,0deg)) scale(1.05);
   filter:grayscale(.75) brightness(.45);
-  transition:filter .6s ease
+  transition:filter .6s ease;
+  will-change:transform
 }
+.fxIcone .card .icon{will-change:transform}
 .fxIcone .card.fxAcceso .icon{animation:fxAlone 1s ease-out 1,fxGalleggia 4.5s ease-in-out 1s infinite}
 .fxIcone .card.fxAcceso .icon img{filter:none;animation:fxAccendi .9s steps(1,end) 1}
 @keyframes fxAccendi{
