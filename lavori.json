@@ -8,6 +8,18 @@
       "extra": []
     }
   ],
+  "illuminazione": [
+    {
+      "id": "installazione-lampade-appartamento-massa-lombarda",
+      "titolo": "Installazione lampade appartamento massa lombarda",
+      "prima": null,
+      "dopo": "images/lavori/illuminazione-installazione-lampade-appartamento-massa-lombarda-dopo.webp",
+      "extra": [
+        "images/lavori/illuminazione-installazione-lampade-appartamento-massa-lombarda-1.webp",
+        "images/lavori/illuminazione-installazione-lampade-appartamento-massa-lombarda-2.webp"
+      ]
+    }
+  ],
   "montaggi": [
     {
       "id": "installazione-pensilina-finestra",

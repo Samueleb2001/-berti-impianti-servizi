@@ -3846,3 +3846,21 @@ body.bertNavOpen{overflow:hidden}
 .reviewCard figcaption span{font-weight:500;color:#697483}
 .reviewsNote{max-width:720px;margin:18px auto 26px;color:#5a6570;font-size:14px;line-height:1.55}
 .reviewsNote a{color:#101722;font-weight:800}
+
+/* =========================
+   PORTFOLIO: lavoro con una sola foto (senza "prima") - v14.26
+   ========================= */
+.portfolioSingle{
+  width:min(100%, 520px);
+  margin:0 auto;
+  overflow:hidden;
+  background:#0b1118
+}
+.portfolioSingle img{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:min(75vh,820px);
+  object-fit:contain;
+  margin:0 auto
+}
