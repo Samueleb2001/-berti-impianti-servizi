@@ -52,25 +52,71 @@
     defs.appendChild(grad); defs.appendChild(maschera);
     var testo = document.createElementNS(NS, "text");
     testo.setAttribute("class", "arcoTesto");
-    testo.setAttribute("mask", "url(#arcoSfuma)");
-    testo.setAttribute("font-size", String(Math.max(11, Math.min(H * .15, 20))));
+    var fs = Math.max(11, Math.min(H * .15, 20));
+    testo.setAttribute("font-size", String(fs));
     tp = document.createElementNS(NS, "textPath");
     tp.setAttribute("href", "#arcoGuida");
-    var ripeti = 8;
-    tp.textContent = new Array(ripeti + 1).join(TESTO);
     testo.appendChild(tp);
     svg.appendChild(defs); svg.appendChild(fondo); svg.appendChild(guida); svg.appendChild(testo);
     band.innerHTML = "";
     band.appendChild(svg);
     band.classList.add("arcoPronto");
-    try { unita = testo.getComputedTextLength() / ripeti; } catch (e) { unita = 0; }
-    arcoCur = null; arcoUltimo = "";
-    muoviArco(1);
+    fermaFrasi();
+    if (W < 700) {
+      // [v5] Telefono: una frase alla volta, intera e centrata sull'arco, che cambia ogni ~3 secondi
+      modoFrasi = true; unita = 0;
+      testo.setAttribute("text-anchor", "middle");
+      tp.setAttribute("startOffset", "50%");
+      testoArco = testo; maxLargh = W * .84; fontBase = fs;
+      mostraFrase(0, false);
+      avviaFrasi();
+    } else {
+      // PC: scritta lunga che scorre seguendo lo scroll, con i bordi sfumati
+      modoFrasi = false;
+      testo.setAttribute("mask", "url(#arcoSfuma)");
+      var ripeti = 8;
+      tp.textContent = new Array(ripeti + 1).join(TESTO);
+      try { unita = testo.getComputedTextLength() / ripeti; } catch (e) { unita = 0; }
+      arcoCur = null; arcoUltimo = "";
+      muoviArco(1);
+    }
   }
+
+  /* ---- Telefono: frasi a rotazione ---- */
+  var FRASI = ["PRONTO INTERVENTO SERALE", "IMPRESA ABILITATA D.M. 37/08", "IMPIANTI ELETTRICI", "CASTEL SAN PIETRO \u2022 IMOLA \u2022 BOLOGNA"];
+  var modoFrasi = false, testoArco = null, maxLargh = 0, fontBase = 14, iFrase = 0, timerFrasi = null, ioArco = null, arcoVisibile = true;
+  function mostraFrase(i, sfuma) {
+    if (!tp || !testoArco) return;
+    iFrase = i % FRASI.length;
+    var metti = function () {
+      tp.textContent = FRASI[iFrase];
+      testoArco.setAttribute("font-size", String(fontBase));
+      try {   // se la frase e' troppo lunga per lo schermo, rimpicciolisce un po' la scritta
+        var l = testoArco.getComputedTextLength();
+        if (l > maxLargh) testoArco.setAttribute("font-size", (fontBase * maxLargh / l).toFixed(1));
+      } catch (e) {}
+    };
+    if (!sfuma || ridotto || !testoArco.animate) { metti(); return; }
+    var a = testoArco.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: "forwards" });
+    a.onfinish = function () {
+      metti();
+      testoArco.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, fill: "forwards" });
+    };
+  }
+  function avviaFrasi() {
+    if ("IntersectionObserver" in window && !ioArco) {
+      ioArco = new IntersectionObserver(function (v) { arcoVisibile = v[0].isIntersecting; }, { threshold: 0 });
+      ioArco.observe(band);
+    }
+    timerFrasi = setInterval(function () {
+      if (arcoVisibile && !document.hidden) mostraFrase(iFrase + 1, true);
+    }, 3000);
+  }
+  function fermaFrasi() { if (timerFrasi) { clearInterval(timerFrasi); timerFrasi = null; } }
   // [v4] Movimento morbido: la scritta "insegue" lo scroll con un leggero ritardo, cosi' scorre fluida
   var arcoCur = null, arcoUltimo = "";
   function muoviArco(f) {
-    if (!tp || !unita || ridotto) return false;
+    if (!tp || !unita || ridotto || modoFrasi) return false;
     var r = band.getBoundingClientRect();
     if (r.bottom < -50 || r.top > innerHeight + 50) return false;   // fuori schermo: non lavora
     var t = window.scrollY * .45;
