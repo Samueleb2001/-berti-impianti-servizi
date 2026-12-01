@@ -731,12 +731,10 @@ nav a{
   filter:grayscale(1)
 }
 /* v14.28 - Fuori orario il tasto resta cliccabile (urgenze a tariffa): arancione, non grigio */
-.callFuoriOrario{
-  cursor:pointer!important;
-  border-color:#ff9f1a!important;
-  color:#ffb547!important
-}
+.callFuoriOrario{cursor:pointer!important}
 .quickActions .callFuoriOrario{
+  border-color:#ff9f1a!important;
+  color:#ffb547!important;
   flex-direction:column;
   gap:3px;
   line-height:1.15
@@ -3882,3 +3880,30 @@ body.bertNavOpen{overflow:hidden}
   object-fit:contain;
   margin:0 auto
 }
+
+/* =========================
+   PAGINE PAESI: "Lavori realizzati a ..." (riempita da tools/lavori_zona.py) - v14.29
+   ========================= */
+.zonaLavori{
+  list-style:none;
+  padding:0;
+  margin:0;
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:16px
+}
+.zonaLavori figure{
+  margin:0;
+  height:100%;
+  background:#fff;
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 6px 18px rgba(16,23,34,.08)
+}
+.zonaFoto{aspect-ratio:4/5;background:#0b1118}
+.zonaFoto img{display:block;width:100%;height:100%;object-fit:cover}
+.zonaLavori figcaption{padding:12px 14px 16px;text-align:left}
+.zonaLavori figcaption strong{display:block;margin-bottom:6px;color:#101722}
+.zonaLavori figcaption span{display:block;font-size:.92rem;line-height:1.45;color:#5b6470}
+.zonaLavoriLink{margin-top:14px}
+.zonaLavoriLink a{color:#8a6a00;font-weight:800}
