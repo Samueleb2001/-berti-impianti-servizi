@@ -6,6 +6,8 @@ on:
       - main
     paths:
       - "images/lavori/**"
+      - "lavori-info.json"
+      - "tools/lavori_zona.py"
       - "!lavori.json"
 
   workflow_dispatch:
@@ -179,9 +181,12 @@ jobs:
           totale = sum(len(x) for x in risultato.values())
           print(f"Creato {OUTPUT}: {totale} lavori trovati.")
 
+      - name: Aggiorna i lavori nelle pagine dei paesi
+        run: python3 tools/lavori_zona.py
+
       - name: Salva lavori.json
         run: |
-          git add lavori.json
+          git add lavori.json */index.html
 
           if git diff --cached --quiet; then
             echo "lavori.json è già aggiornato."
