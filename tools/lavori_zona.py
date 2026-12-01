@@ -11,6 +11,7 @@ import html, json, re, unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+MASSIMO = 3   # foto mostrate per pagina: le piu' recenti (ordine di lavori-info.json)
 MARK = re.compile(r'(<!-- LAVORI-ZONA comune="([^"]+)" -->)(.*?)(<!-- /LAVORI-ZONA -->)', re.S)
 
 def norm(s):
@@ -23,6 +24,7 @@ def carica():
         info = json.loads((ROOT / "lavori-info.json").read_text(encoding="utf-8"))
     except Exception:
         info = {}
+    ordine = {k: i for i, k in enumerate(info.keys())}
     out = []
     for cat, elenco in lavori.items():
         for l in elenco:
@@ -35,12 +37,15 @@ def carica():
                 "luogo": i.get("luogo") or "",
                 "descrizione": i.get("descrizione") or "",
                 "foto": "/" + foto.lstrip("/"),
+                "ordine": ordine.get(l["id"], -1),
             })
     return out
 
 def blocco(comune, lavori):
     c = norm(comune)
     trovati = [l for l in lavori if c and c in norm(l["luogo"])]
+    trovati.sort(key=lambda l: l["ordine"], reverse=True)   # prima i piu' recenti
+    trovati = trovati[:MASSIMO]
     if not trovati:
         return "\n"
     e = html.escape
