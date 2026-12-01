@@ -5,7 +5,7 @@
 
    - E' tutta qui dentro: non modifica il resto del sito. Per toglierla
      basta cancellare la riga <script src="intro.js..."> in index.html.
-   - Si vede una volta per visita (stessa scheda = non si ripete).
+   - Si vede una volta per visita (stessa scheda = non si ripete), solo dalle 8 alle 18.
    - Salta se: tocchi / scorri / premi un tasto, link con #sezione,
      "riduci movimento" attivo, sito in manutenzione o coming soon,
      motori di ricerca. Se qualcosa va storto non compare proprio.
@@ -16,6 +16,9 @@
     // ---- quando NON mostrarla ----
     if (typeof SITO_IN_MANUTENZIONE !== "undefined" && SITO_IN_MANUTENZIONE) return;
     if (typeof SITO_COMING_SOON !== "undefined" && SITO_COMING_SOON) return;
+    // Solo di giorno (8:00-18:00, ora italiana): la sera chi apre il sito spesso ha un guasto e deve vedere subito "Chiama"
+    var oraIt = Number(new Intl.DateTimeFormat("it-IT", { hour: "numeric", hour12: false, timeZone: "Europe/Rome" }).format(new Date()));
+    if (!(oraIt >= 8 && oraIt < 18)) return;
     if (location.hash && location.hash.length > 1) return;
     if (/bot|crawl|spider|slurp|lighthouse|pagespeed|headless|preview/i.test(navigator.userAgent || "")) return;
     if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
