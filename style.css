@@ -3886,11 +3886,23 @@ body.bertNavOpen{overflow:hidden}
    ========================= */
 .zonaLavori{
   list-style:none;
-  padding:0;
+  padding:0 0 6px;
   margin:0;
   display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  grid-template-columns:repeat(3,minmax(0,1fr));
   gap:16px
+}
+/* Telefono: striscia orizzontale da scorrere, cosi' la pagina non si allunga */
+@media (max-width:700px){
+  .zonaLavori{
+    grid-template-columns:none;
+    grid-auto-flow:column;
+    grid-auto-columns:72%;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch
+  }
+  .zonaLavori li{scroll-snap-align:start}
 }
 .zonaLavori figure{
   margin:0;
@@ -3900,10 +3912,18 @@ body.bertNavOpen{overflow:hidden}
   overflow:hidden;
   box-shadow:0 6px 18px rgba(16,23,34,.08)
 }
-.zonaFoto{aspect-ratio:4/5;background:#0b1118}
+.zonaFoto{aspect-ratio:4/3;background:#0b1118}
 .zonaFoto img{display:block;width:100%;height:100%;object-fit:cover}
-.zonaLavori figcaption{padding:12px 14px 16px;text-align:left}
-.zonaLavori figcaption strong{display:block;margin-bottom:6px;color:#101722}
-.zonaLavori figcaption span{display:block;font-size:.92rem;line-height:1.45;color:#5b6470}
+.zonaLavori figcaption{padding:10px 12px 14px;text-align:left}
+.zonaLavori figcaption strong{display:block;margin-bottom:4px;color:#101722;font-size:.98rem}
+.zonaLavori figcaption span{
+  display:-webkit-box;
+  -webkit-line-clamp:3;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+  font-size:.88rem;
+  line-height:1.4;
+  color:#5b6470
+}
 .zonaLavoriLink{margin-top:14px}
 .zonaLavoriLink a{color:#8a6a00;font-weight:800}
