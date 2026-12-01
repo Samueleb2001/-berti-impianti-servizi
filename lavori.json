@@ -6,6 +6,15 @@
       "prima": "images/lavori/esterni-linea-tenda-da-sole-massa-lombarda-prima.webp",
       "dopo": "images/lavori/esterni-linea-tenda-da-sole-massa-lombarda-dopo.webp",
       "extra": []
+    },
+    {
+      "id": "riparazione-luci-insegna-san-lazzaro",
+      "titolo": "Riparazione luci insegna san lazzaro",
+      "prima": null,
+      "dopo": "images/lavori/esterni-riparazione-luci-insegna-san-lazzaro-dopo.webp",
+      "extra": [
+        "images/lavori/esterni-riparazione-luci-insegna-san-lazzaro-1.webp"
+      ]
     }
   ],
   "illuminazione": [

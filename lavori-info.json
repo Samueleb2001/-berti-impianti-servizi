@@ -33,5 +33,11 @@
     "titolo": "Installazione lampade in appartamento",
     "luogo": "Massa Lombarda (RA)",
     "descrizione": "Montaggio e collegamento di tre nuove lampade sui punti luce esistenti: sospensione lineare a sfere in cucina, applique a parete in sala e plafoniera con vetri in camera da letto."
+  },
+
+  "riparazione-luci-insegna-san-lazzaro": {
+    "titolo": "Riparazione luci dell'insegna",
+    "luogo": "San Lazzaro di Savena (BO)",
+    "descrizione": "Ricerca del guasto che faceva saltare la linea delle luci dell'insegna: sostituito il cavo danneggiato e protetto con tubo per esterni, così l'impianto resiste nel tempo."
   }
 }
