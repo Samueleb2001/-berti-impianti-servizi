@@ -17,6 +17,7 @@
   const TESTO="lun–ven 08:00–22:30, sabato 08:00–12:00";
   const INIZIO_SERA=1080;   // 18:00
   const INIZIO_GIORNO=480;  // 08:00
+  const FINE_NOTTE=360;     // 06:00: dalle 6 alle 8 tariffa serale (festiva se e' festa)
   const FINE_GIORNO=1350;   // 22:30
 
   /* Uscita: comprende il viaggio (primi 20 km) e la prima mezz'ora di lavoro.
@@ -89,15 +90,17 @@
   function stato(){
     const t=adesso();
     if(assenzaIl(t.ymd)) return {tipo:"chiuso"};
-    const notte=t.mins<INIZIO_GIORNO||t.mins>=FINE_GIORNO;
+    const notte=t.mins<FINE_NOTTE||t.mins>=FINE_GIORNO;
     if(notte){
       // La notte appartiene alla sera in cui comincia (es. notte di Natale = 24→25).
-      const inizio=t.mins<INIZIO_GIORNO?piuGiorni(t.ymd,-1):{ymd:t.ymd,day:t.day};
-      const fine=t.mins<INIZIO_GIORNO?{ymd:t.ymd,day:t.day}:piuGiorni(t.ymd,1);
+      const inizio=t.mins<FINE_NOTTE?piuGiorni(t.ymd,-1):{ymd:t.ymd,day:t.day};
+      const fine=t.mins<FINE_NOTTE?{ymd:t.ymd,day:t.day}:piuGiorni(t.ymd,1);
       const fest=festivo(inizio.ymd,inizio.day)||festaNazionale(fine.ymd);
       return {tipo:"tariffa",chiave:fest?"notteFestiva":"fuoriOrario",tariffa:fest?TARIFFE.notteFestiva:TARIFFE.fuoriOrario};
     }
     if(festivo(t.ymd,t.day)) return {tipo:"tariffa",chiave:"festivo",tariffa:TARIFFE.festivo};
+    // Primo mattino (6:00-8:00): tariffa serale
+    if(t.mins<INIZIO_GIORNO) return {tipo:"tariffa",chiave:"sera",tariffa:TARIFFE.sera};
     const f=fasciaIl(t.ymd,t.day);
     // Negli orari indicati si chiama subito (anche la sera fino alle 22:30).
     if(f&&t.mins>=f[0]&&t.mins<f[1]) return {tipo:"normale"};
