@@ -38,7 +38,7 @@ window.BERTI_ORARI_SPECIALI = [
    ========================================================= */
 
 window.BERTI_AVVISI = [
-  {dal:"2026-12-10", al:"2026-12-12", testo:"Chiuso per ferie fino a sabato 12 dicembre: puoi scrivermi su WhatsApp o lasciare una richiesta, ti rispondo da lunedì 14."},
+  {dal:"2026-12-10", al:"2026-12-15", testo:"Chiuso per ferie fino a martedì 15 dicembre: puoi scrivermi su WhatsApp o lasciare una richiesta, ti rispondo da mercoledì 16 dicembre, in ordine di arrivo."},
   {dal:"2026-12-24", al:"2026-12-24", testo:"Oggi, vigilia di Natale, sono disponibile solo fino alle 12:00."},
   {dal:"2026-12-25", al:"2026-12-26", testo:"Oggi è festa ma ci sono: interventi dalle 8:00 alle 22:30."},
   {dal:"2026-12-31", al:"2027-01-01", testo:"Oggi è festa ma ci sono: interventi dalle 8:00 alle 22:30."},
