@@ -69,6 +69,14 @@
     return s?[minuti(s.dalle),minuti(s.alle)]:null;
   }
   function fasciaIl(ymd,day){return orarioSpeciale(ymd)||ORARI[day]||null;}
+  /* Pause di poche ore in una data (es. pranzo di Natale): in quella fascia il pulsante "Chiama" e' spento.
+     "alle" puo' essere "24:00" = fino a fine giornata. */
+  function pausaIl(ymd,mins){
+    const a=Array.isArray(window.BERTI_PAUSE)?window.BERTI_PAUSE:[];
+    const ok=h=>RE_ORA.test(String(h))||String(h)==="24:00";
+    const p=a.find(x=>x&&String(x.data)===ymd&&ok(x.dalle)&&ok(x.alle)&&minuti(x.dalle)<minuti(x.alle)&&mins>=minuti(x.dalle)&&mins<minuti(x.alle));
+    return p?{fine:minuti(p.alle)}:null;
+  }
   function dataTesto(ymd){const [,m,d]=ymd.split("-").map(Number);return d+" "+MESI[m-1];}
 
   /* ---------- Festivi nazionali (calcolati da soli ogni anno, Pasquetta compresa) ---------- */
@@ -90,6 +98,8 @@
   function stato(){
     const t=adesso();
     if(assenzaIl(t.ymd)) return {tipo:"chiuso"};
+    const pz=pausaIl(t.ymd,t.mins);
+    if(pz) return {tipo:"chiuso",pausaFino:pz.fine};
     const notte=t.mins<FINE_NOTTE||t.mins>=FINE_GIORNO;
     if(notte){
       // La notte appartiene alla sera in cui comincia (es. notte di Natale = 24→25).
@@ -133,11 +143,17 @@
     if(s.tipo==="tariffa"){
       return "Fuori orario: per un'urgenza puoi chiamare lo stesso, prima della chiamata ti mostriamo la tariffa. Altrimenti scrivici su WhatsApp o compila il preventivo: ti ricontattiamo "+prossima()+".";
     }
+    if(s.pausaFino!==undefined){
+      return (s.pausaFino>=1440?"Chiamate sospese per il resto della giornata.":"Chiamate sospese fino alle "+hhmm(s.pausaFino)+".")+
+        " Puoi scriverci su WhatsApp o compilare il preventivo.";
+    }
     const a=assenzaIl(adesso().ymd);
     const inizio=a?"Chiamate sospese fino al "+dataTesto(a.al)+".":"Chiamate non disponibili in questo momento.";
     return inizio+" Puoi scriverci su WhatsApp o compilare il preventivo: ti ricontattiamo "+prossima()+".";
   }
   function messaggioAvviso(){
+    const s=stato();
+    if(s.pausaFino!==undefined) return (s.pausaFino>=1440?"Chiamate sospese per il resto della giornata.":"Chiamate sospese fino alle "+hhmm(s.pausaFino)+".")+" Puoi scriverci su WhatsApp.";
     const a=assenzaIl(adesso().ymd);
     return a?"Chiamate sospese fino al "+dataTesto(a.al)+". Puoi scriverci su WhatsApp."
             :"Chiamate: "+TESTO+". Puoi scriverci su WhatsApp.";

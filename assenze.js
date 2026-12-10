@@ -26,8 +26,22 @@ window.BERTI_ASSENZE = [
    ========================================================= */
 
 window.BERTI_ORARI_SPECIALI = [
-  {data:"2026-12-24", dalle:"08:00", alle:"12:00"},
-  {data:"2026-12-26", dalle:"08:00", alle:"15:30"},
+  {data:"2026-12-24", dalle:"08:00", alle:"14:00"},
+
+];
+
+/* =========================================================
+   PAUSE — poche ore in una data in cui non ci sei (es. pranzo di Natale):
+   in quella fascia il pulsante "Chiama" e' spento, anche nei giorni di festa.
+   Data "AAAA-MM-GG", orari "HH:MM" ("24:00" = fino a fine giornata).
+   Finito il giorno puoi lasciare la riga: viene ignorata da sola.
+   ========================================================= */
+
+window.BERTI_PAUSE = [
+  {data:"2026-12-24", dalle:"14:00", alle:"24:00"},
+  {data:"2026-12-25", dalle:"00:00", alle:"08:00"},
+  {data:"2026-12-25", dalle:"11:30", alle:"14:30"},
+  {data:"2026-12-26", dalle:"11:30", alle:"15:00"},
 
 ];
 
@@ -39,8 +53,9 @@ window.BERTI_ORARI_SPECIALI = [
 
 window.BERTI_AVVISI = [
   {dal:"2026-12-10", al:"2026-12-15", testo:"Chiuso per ferie fino a martedì 15 dicembre: puoi scrivermi su WhatsApp o lasciare una richiesta, ti rispondo da mercoledì 16 dicembre, in ordine di arrivo."},
-  {dal:"2026-12-24", al:"2026-12-24", testo:"Oggi, vigilia di Natale, sono disponibile solo fino alle 12:00."},
-  {dal:"2026-12-25", al:"2026-12-26", testo:"Oggi è festa ma ci sono: interventi dalle 8:00 alle 22:30."},
+  {dal:"2026-12-24", al:"2026-12-24", testo:"Oggi, vigilia di Natale, sono disponibile solo fino alle 14:00."},
+  {dal:"2026-12-25", al:"2026-12-25", testo:"Oggi è Natale ma ci sono per le urgenze: dalle 8:00 alle 11:30 e dalle 14:30 alle 22:30."},
+  {dal:"2026-12-26", al:"2026-12-26", testo:"Oggi è Santo Stefano ma ci sono per le urgenze: dalle 8:00 alle 11:30 e dalle 15:00 alle 22:30."},
   {dal:"2026-12-31", al:"2027-01-01", testo:"Oggi è festa ma ci sono: interventi dalle 8:00 alle 22:30."},
   {dal:"2027-01-06", al:"2027-01-06", testo:"Oggi è festa ma ci sono: interventi dalle 8:00 alle 22:30."},
 
