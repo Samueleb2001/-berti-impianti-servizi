@@ -13,6 +13,7 @@
 
 window.BERTI_ASSENZE = [
   {dal:"2026-12-10", al:"2026-12-15"},
+  {dal:"2026-12-29", al:"2027-01-02"},
 
 ];
 
@@ -56,7 +57,7 @@ window.BERTI_AVVISI = [
   {dal:"2026-12-24", al:"2026-12-24", testo:"Oggi, vigilia di Natale, sono disponibile solo fino alle 14:00."},
   {dal:"2026-12-25", al:"2026-12-25", testo:"Oggi è Natale ma ci sono per le urgenze: dalle 8:00 alle 11:30 e dalle 14:30 alle 22:30."},
   {dal:"2026-12-26", al:"2026-12-26", testo:"Oggi è Santo Stefano ma ci sono per le urgenze: dalle 8:00 alle 11:30 e dalle 15:00 alle 22:30."},
-  {dal:"2026-12-31", al:"2027-01-01", testo:"Oggi è festa ma ci sono: interventi dalle 8:00 alle 22:30."},
+  {dal:"2026-12-22", al:"2027-01-02", testo:"Chiuso dal 29 dicembre al 2 gennaio. Per le urgenze puoi chiamarmi da domenica 3 gennaio, con la tariffa festiva. Per tutto il resto scrivimi su WhatsApp o lascia una richiesta: ti rispondo da lunedì 4 gennaio, in ordine di arrivo."},
   {dal:"2027-01-06", al:"2027-01-06", testo:"Oggi è festa ma ci sono: interventi dalle 8:00 alle 22:30."},
 
 ];
